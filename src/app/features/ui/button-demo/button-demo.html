@@ -1,0 +1,43 @@
+<app-page-header
+  title="Button"
+  subtitle="Muestra de estilos de botones para acciones principales, secundarias e iconos."
+></app-page-header>
+
+<section class="demo-grid">
+  <div class="demo-col-6">
+    <app-card-box title="Variantes" subtitle="Botones principales del sistema" icon="pi-stop">
+      <div class="badge-list">
+        <p-button label="Primary"></p-button>
+        <p-button label="Secondary" severity="secondary"></p-button>
+        <p-button label="Success" severity="success"></p-button>
+        <p-button label="Info" severity="info"></p-button>
+        <p-button label="Warn" severity="warn"></p-button>
+        <p-button label="Help" severity="help"></p-button>
+        <p-button label="Danger" severity="danger"></p-button>
+      </div>
+    </app-card-box>
+  </div>
+
+  <div class="demo-col-6">
+    <app-card-box title="Outlined y Text" subtitle="Acciones auxiliares" icon="pi-clone">
+      <div class="badge-list">
+        <p-button label="Outlined" [outlined]="true"></p-button>
+        <p-button label="Text" [text]="true"></p-button>
+        <p-button label="Plain" severity="contrast"></p-button>
+        <p-button icon="pi pi-check" ariaLabel="Check"></p-button>
+        <p-button icon="pi pi-search" [rounded]="true" [outlined]="true" ariaLabel="Search"></p-button>
+        <p-button icon="pi pi-heart" [rounded]="true" severity="danger" ariaLabel="Favorite"></p-button>
+      </div>
+    </app-card-box>
+  </div>
+
+  <div class="demo-col-12">
+    <app-card-box title="Uso sugerido" subtitle="Reglas visuales para todo el proyecto" icon="pi-info-circle">
+      <ul class="m-0 pl-3 text-color-secondary">
+        <li>Usa un botón primario por vista para la acción principal.</li>
+        <li>Reserva los botones de peligro para eliminación o acciones irreversibles.</li>
+        <li>En tablas, combina botones pequeños con iconos para ahorrar espacio.</li>
+      </ul>
+    </app-card-box>
+  </div>
+</section>

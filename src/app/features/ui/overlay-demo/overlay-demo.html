@@ -1,0 +1,33 @@
+<app-page-header
+  title="Overlay"
+  subtitle="Ejemplos de capas flotantes para interacción secundaria."
+></app-page-header>
+
+<section class="demo-grid">
+  <div class="demo-col-6">
+    <app-card-box title="Dialog" subtitle="Modal centrado" icon="pi-window-maximize">
+      <div class="badge-list">
+        <p-button label="Abrir dialog" icon="pi pi-external-link" (onClick)="dialogVisible = true"></p-button>
+      </div>
+    </app-card-box>
+  </div>
+
+  <div class="demo-col-6">
+    <app-card-box title="Drawer" subtitle="Panel lateral" icon="pi-directions-alt">
+      <div class="badge-list">
+        <p-button label="Abrir drawer" icon="pi pi-arrow-right" severity="secondary" (onClick)="drawerVisible = true"></p-button>
+      </div>
+    </app-card-box>
+  </div>
+</section>
+
+<p-dialog header="Dialog de ejemplo" [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '32rem' }">
+  <p class="m-0">Este dialog sirve para formularios rápidos, confirmaciones extendidas o detalles sin salir de la vista principal.</p>
+</p-dialog>
+
+<p-drawer header="Panel lateral" [(visible)]="drawerVisible" position="right" [style]="{ width: '24rem' }">
+  <div class="stack">
+    <p class="m-0">Usa este drawer para filtros avanzados, auditoría o paneles auxiliares.</p>
+    <p-button label="Cerrar" severity="secondary" (onClick)="drawerVisible = false"></p-button>
+  </div>
+</p-drawer>

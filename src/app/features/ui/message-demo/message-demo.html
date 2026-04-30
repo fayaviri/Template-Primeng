@@ -1,0 +1,29 @@
+<app-page-header
+  title="Message"
+  subtitle="Mensajes inline y toast para retroalimentación al usuario."
+></app-page-header>
+
+<p-toast></p-toast>
+
+<section class="demo-grid">
+  <div class="demo-col-6 stack">
+    <app-card-box title="Mensajes inline" subtitle="Ejemplo permanente dentro de la vista" icon="pi-comment">
+      <div class="stack">
+        <p-message severity="success" text="Proceso validado correctamente."></p-message>
+        <p-message severity="info" text="Recuerda completar los campos obligatorios."></p-message>
+        <p-message severity="warn" text="Hay observaciones pendientes de revisión."></p-message>
+        <p-message severity="error" text="No se pudo sincronizar un registro."></p-message>
+      </div>
+    </app-card-box>
+  </div>
+
+  <div class="demo-col-6">
+    <app-card-box title="Toast" subtitle="Mensajes temporales" icon="pi-bell">
+      <div class="badge-list">
+        <p-button label="Success" severity="success" (onClick)="showSuccess()"></p-button>
+        <p-button label="Warning" severity="warn" (onClick)="showWarn()"></p-button>
+        <p-button label="Error" severity="danger" (onClick)="showError()"></p-button>
+      </div>
+    </app-card-box>
+  </div>
+</section>

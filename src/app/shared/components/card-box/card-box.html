@@ -1,0 +1,20 @@
+<div class="card-box">
+  <div class="card-box__header" *ngIf="title || subtitle">
+    <div class="card-box__heading">
+      <div class="card-box__title-row">
+        <i *ngIf="icon" class="pi card-box__icon" [ngClass]="icon"></i>
+        <h3 class="card-box__title">{{ title }}</h3>
+      </div>
+
+      <p class="card-box__subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+    </div>
+
+    <div class="card-box__actions">
+      <ng-content select="[card-actions]"></ng-content>
+    </div>
+  </div>
+
+  <div class="card-box__content">
+    <ng-content></ng-content>
+  </div>
+</div>

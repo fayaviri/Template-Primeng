@@ -1,0 +1,36 @@
+<section class="mail-board">
+  <div class="mail-board__toolbar">
+    <div class="mail-board__toolbar-left">
+      <button type="button" class="mail-board__icon-button"><i class="pi pi-envelope"></i></button>
+      <button type="button" class="mail-board__icon-button"><i class="pi pi-info-circle"></i></button>
+      <button type="button" class="mail-board__icon-button"><i class="pi pi-tag"></i></button>
+      <button type="button" class="mail-board__action-button">Archive</button>
+      <button type="button" class="mail-board__action-button">Trash</button>
+    </div>
+
+    <div class="mail-board__toolbar-right">
+      <div class="mail-board__search">
+        <i class="pi pi-search"></i>
+        <input type="text" placeholder="Search" />
+      </div>
+      <button type="button" class="mail-board__icon-button"><i class="pi pi-filter"></i></button>
+      <button type="button" class="mail-board__pager">1 of 15</button>
+    </div>
+  </div>
+
+  <div class="mail-board__list">
+    <article class="mail-row" *ngFor="let row of mailRows">
+      <div class="mail-row__left">
+        <input type="checkbox" />
+        <button type="button" class="mail-row__bookmark"><i class="pi pi-bookmark"></i></button>
+        <div class="mail-row__avatar">{{ row.sender.charAt(0) }}</div>
+      </div>
+
+      <div class="mail-row__sender">{{ row.sender }}</div>
+      <div class="mail-row__subject">{{ row.subject }}</div>
+      <div class="mail-row__preview">{{ row.preview }}</div>
+      <div class="mail-row__tag">{{ row.tag }}</div>
+      <div class="mail-row__time">{{ row.time }}</div>
+    </article>
+  </div>
+</section>

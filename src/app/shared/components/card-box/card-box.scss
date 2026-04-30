@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+.card-box {
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 1.2rem;
+  box-shadow: var(--app-shadow);
+  overflow: hidden;
+}
+
+.card-box__header {
+  padding: 1.1rem 1.2rem 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.card-box__heading {
+  min-width: 0;
+}
+
+.card-box__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.card-box__icon {
+  color: var(--p-primary-color);
+}
+
+.card-box__title {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--app-text);
+  font-weight: 700;
+}
+
+.card-box__subtitle {
+  margin: 0.45rem 0 0;
+  color: var(--app-text-muted);
+}
+
+.card-box__content {
+  padding: 1.2rem;
+}

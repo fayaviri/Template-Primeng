@@ -1,0 +1,38 @@
+<div class="app-layout" [class.app-layout--rail-mode]="sidebarMode === 'rail' && !isMobile" [class.app-layout--menu-mode]="sidebarMode === 'menu' && !isMobile">
+  <aside class="app-layout__sidebar" *ngIf="!isMobile">
+    <app-sidebar
+      [mode]="sidebarMode"
+      (railSelect)="openSidebarFromRail($event)"
+    ></app-sidebar>
+  </aside>
+
+  <div class="app-layout__main" [class.app-layout__main--full]="isMobile">
+    <div class="app-layout__topbar-wrap">
+      <app-topbar
+        [isMobile]="isMobile"
+        (menuClick)="onMenuClick()"
+        (themeClick)="toggleThemePanel()"
+      ></app-topbar>
+    </div>
+
+    <main class="app-layout__content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+
+<div class="app-theme-backdrop" *ngIf="themePanelVisible" (click)="closeThemePanel()">
+  <div class="app-theme-flyout" (click)="$event.stopPropagation()">
+    <app-theme-configurator (close)="closeThemePanel()"></app-theme-configurator>
+  </div>
+</div>
+
+<div class="app-mobile-backdrop" *ngIf="isMobile && mobileSidebarVisible" (click)="closeMobileSidebar()"></div>
+
+<aside
+  class="app-mobile-sidebar"
+  *ngIf="isMobile && mobileSidebarVisible"
+  (click)="$event.stopPropagation()"
+>
+  <app-sidebar [mobile]="true" mode="menu" (navigate)="closeMobileSidebar()"></app-sidebar>
+</aside>

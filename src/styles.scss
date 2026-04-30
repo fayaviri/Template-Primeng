@@ -1,0 +1,125 @@
+@import "primeicons/primeicons.css";
+
+:root {
+  --brand-primary: #10b981;
+  --brand-primary-rgb: 16, 185, 129;
+  --brand-soft: rgba(16, 185, 129, 0.12);
+  --brand-soft-strong: rgba(16, 185, 129, 0.18);
+  --brand-border: rgba(16, 185, 129, 0.28);
+  --brand-hover: rgba(16, 185, 129, 0.08);
+
+  --app-surface: #f5f7fb;
+  --app-card-bg: rgba(255, 255, 255, 0.92);
+  --app-card-strong: #ffffff;
+  --app-panel-bg: #f8fafc;
+  --app-soft-bg: #f8fafc;
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-text: #0f172a;
+  --app-text-muted: #64748b;
+  --app-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.app-dark {
+  color-scheme: dark;
+}
+
+.app-mobile-drawer {
+  background: transparent !important;
+}
+
+.app-mobile-drawer .p-drawer-content {
+  padding: 0;
+  background: var(--app-surface);
+}
+
+.p-button,
+.p-inputtext,
+.p-inputnumber-input,
+.p-select,
+.p-multiselect {
+  border-radius: 0.9rem;
+}
+
+.p-button:not(.p-button-text):not(.p-button-link) {
+  box-shadow: none;
+}
+
+
+.flex { display: flex; }
+.align-items-center { align-items: center; }
+.gap-2 { gap: 0.5rem; }
+.m-0 { margin: 0; }
+.mt-2 { margin-top: 0.5rem; }
+.pl-3 { padding-left: 1rem; }
+.text-color-secondary { color: var(--app-text-muted); }
+
+/* Evita animaciones/transiciones durante el primer pintado */
+html.app-booting *, html.app-booting *::before, html.app-booting *::after { transition: none !important; animation: none !important; }
+
+/* ===== Globalizado desde app/app.scss ===== */
+:host {
+  display: block;
+}
+
+
+/* ===== Globalizado desde app/core/layout/shell/shell.scss ===== */
+
+/* Ajustes finales: drawer móvil sólido y overlay sincronizado */
+.app-mobile-drawer {
+  background: var(--app-card-strong) !important;
+  color: var(--app-text) !important;
+}
+
+.app-mobile-drawer .p-drawer-header {
+  display: none !important;
+}
+
+.app-mobile-drawer .p-drawer-content {
+  padding: 0 !important;
+  background: var(--app-card-strong) !important;
+  color: var(--app-text) !important;
+}
+
+.p-drawer-mask.p-overlay-mask {
+  background: rgba(15, 23, 42, 0.48) !important;
+}
+
+body.p-overflow-hidden {
+  overflow: hidden;
+}

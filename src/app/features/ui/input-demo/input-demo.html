@@ -1,0 +1,64 @@
+<app-page-header
+  title="Input"
+  subtitle="Colección de campos de entrada para validar la apariencia general del sistema."
+></app-page-header>
+
+<section class="demo-grid">
+  <div class="demo-col-6">
+    <app-card-box title="Campos básicos" subtitle="Inputs comunes en formularios" icon="pi-pencil">
+      <div class="field-grid">
+        <div class="field">
+          <label>Texto</label>
+          <input type="text" pInputText [(ngModel)]="model.text" />
+        </div>
+        <div class="field">
+          <label>Correo</label>
+          <input type="email" pInputText [(ngModel)]="model.email" />
+        </div>
+        <div class="field">
+          <label>Contraseña</label>
+          <p-password [(ngModel)]="model.password" [feedback]="false" [toggleMask]="true"></p-password>
+        </div>
+        <div class="field">
+          <label>Monto</label>
+          <p-inputnumber [(ngModel)]="model.amount" mode="currency" currency="BOB" locale="es-BO"></p-inputnumber>
+        </div>
+        <div class="field field--full">
+          <label>Ciudad</label>
+          <p-select [options]="cityOptions" optionLabel="label" optionValue="value" [(ngModel)]="model.city"></p-select>
+        </div>
+        <div class="field field--full">
+          <label>Comentario</label>
+          <textarea rows="5" pTextarea [(ngModel)]="model.comment"></textarea>
+        </div>
+      </div>
+    </app-card-box>
+  </div>
+
+  <div class="demo-col-6 stack">
+    <app-card-box title="Selección" subtitle="Checks y radios" icon="pi-check-square">
+      <div class="stack">
+        <div class="inline-form">
+          <div class="flex align-items-center gap-2">
+            <p-checkbox binary="true" [(ngModel)]="model.checked"></p-checkbox>
+            <span>Activo</span>
+          </div>
+        </div>
+        <div class="inline-form">
+          <div class="flex align-items-center gap-2">
+            <p-radiobutton name="sampleOption" value="a" [(ngModel)]="model.option"></p-radiobutton>
+            <span>Opción A</span>
+          </div>
+          <div class="flex align-items-center gap-2">
+            <p-radiobutton name="sampleOption" value="b" [(ngModel)]="model.option"></p-radiobutton>
+            <span>Opción B</span>
+          </div>
+        </div>
+      </div>
+    </app-card-box>
+
+    <app-card-box title="Vista rápida" subtitle="Valores del modelo" icon="pi-eye">
+      <pre class="m-0">{{ model | json }}</pre>
+    </app-card-box>
+  </div>
+</section>

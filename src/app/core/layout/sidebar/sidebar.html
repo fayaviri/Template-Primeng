@@ -1,0 +1,80 @@
+<div class="sidebar-shell" [class.sidebar-shell--mobile]="mobile" [class.sidebar-shell--rail-only]="mode === 'rail' && !mobile" [class.sidebar-shell--menu-open]="mode === 'menu' && !mobile">
+  <aside class="sidebar-rail" *ngIf="!mobile && mode === 'rail'" aria-label="Menú rápido">
+    <div class="sidebar-rail__brand">
+      <span>O</span>
+    </div>
+
+    <nav class="sidebar-rail__menu">
+      <button
+        *ngFor="let item of railItems; trackBy: trackByLabel"
+        type="button"
+        class="sidebar-rail__link"
+        [class.sidebar-rail__link--active]="isItemActive(item)"
+        [attr.aria-label]="item.label"
+        [title]="item.label"
+        (click)="onRailClick(item)"
+      >
+        <i class="pi" [ngClass]="item.icon"></i>
+      </button>
+    </nav>
+  </aside>
+
+  <section class="sidebar-panel" *ngIf="mobile || mode === 'menu'">
+    <div class="sidebar-panel__header">
+      <div>
+        <h2 class="sidebar-panel__title">Workspace</h2>
+        <small class="sidebar-panel__subtitle">Navegación principal</small>
+      </div>
+    </div>
+
+    <div class="sidebar-panel__group">
+      <div class="sidebar-panel__group-title">Menu</div>
+
+      <nav class="sidebar-panel__links">
+        <ng-container *ngFor="let item of menuItems; trackBy: trackByLabel">
+          <a
+            *ngIf="!item.children?.length"
+            [routerLink]="item.route"
+            routerLinkActive="sidebar-panel__link--active"
+            [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+            class="sidebar-panel__link"
+            (click)="onNavigate()"
+          >
+            <i class="pi sidebar-panel__link-icon" [ngClass]="item.icon"></i>
+            <span>{{ item.label }}</span>
+          </a>
+
+          <div *ngIf="item.children?.length" class="sidebar-panel__parent-wrap">
+            <button
+              type="button"
+              class="sidebar-panel__link sidebar-panel__link--button"
+              [class.sidebar-panel__link--active]="isItemActive(item)"
+              [class.sidebar-panel__link--expanded]="isExpanded(item.label)"
+              (click)="toggleGroup(item.label)"
+            >
+              <span class="sidebar-panel__link-main">
+                <i class="pi sidebar-panel__link-icon" [ngClass]="item.icon"></i>
+                <span>{{ item.label }}</span>
+              </span>
+              <i class="pi pi-chevron-down sidebar-panel__chevron" [class.sidebar-panel__chevron--open]="isExpanded(item.label)"></i>
+            </button>
+
+            <div class="sidebar-panel__submenu" *ngIf="isExpanded(item.label)">
+              <a
+                *ngFor="let child of item.children; trackBy: trackByLabel"
+                [routerLink]="child.route"
+                routerLinkActive="sidebar-panel__sublink--active"
+                [routerLinkActiveOptions]="{ exact: child.exact ?? false }"
+                class="sidebar-panel__sublink"
+                (click)="onNavigate()"
+              >
+                <i class="pi sidebar-panel__sublink-icon" [ngClass]="child.icon"></i>
+                <span>{{ child.label }}</span>
+              </a>
+            </div>
+          </div>
+        </ng-container>
+      </nav>
+    </div>
+  </section>
+</div>

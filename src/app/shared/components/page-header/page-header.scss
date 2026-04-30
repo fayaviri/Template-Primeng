@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.page-header__title {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--app-text);
+  font-weight: 800;
+}
+
+.page-header__subtitle {
+  margin: 0.45rem 0 0;
+  color: var(--app-text-muted);
+  max-width: 60rem;
+}
+
+.page-header__actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+  }
+
+  .page-header__actions {
+    width: 100%;
+  }
+}

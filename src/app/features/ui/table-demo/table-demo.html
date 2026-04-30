@@ -1,0 +1,27 @@
+<app-page-header
+  title="Table"
+  subtitle="Tabla base para listados, filtros y módulos de administración."
+></app-page-header>
+
+<app-card-box title="Listado principal" subtitle="Ejemplo de tabla reusable" icon="pi-table">
+  <p-table [value]="rows" [tableStyle]="{ 'min-width': '48rem' }" responsiveLayout="scroll">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Área</th>
+        <th>Estado</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-row>
+      <tr>
+        <td>{{ row.code }}</td>
+        <td>{{ row.name }}</td>
+        <td>{{ row.area }}</td>
+        <td>
+          <p-tag [value]="row.status" [severity]="getSeverity(row.status)"></p-tag>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</app-card-box>

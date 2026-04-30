@@ -1,0 +1,39 @@
+<header class="topbar">
+  <div class="topbar__left">
+    <p-button
+      icon="pi pi-bars"
+      [text]="true"
+      [rounded]="true"
+      severity="secondary"
+      styleClass="topbar__icon-button"
+      (onClick)="menuClick.emit()"
+    ></p-button>
+
+    <div class="topbar__search">
+      <i class="pi pi-search"></i>
+      <input type="text" placeholder="Search" />
+      <span class="topbar__search-shortcut">CTRL + K</span>
+    </div>
+  </div>
+
+  <div class="topbar__right">
+    <button type="button" class="topbar__action" aria-label="Github">
+      <i class="pi pi-github"></i>
+    </button>
+    <button type="button" class="topbar__action" aria-label="Notificaciones">
+      <i class="pi pi-bell"></i>
+    </button>
+    <button type="button" class="topbar__action" aria-label="Tema" (click)="themeClick.emit()">
+      <i class="pi pi-palette"></i>
+    </button>
+
+    <div class="topbar__profile">
+      <div class="topbar__profile-text" *ngIf="!isMobile">
+        <span class="topbar__profile-name">Administrador</span>
+        <small class="topbar__profile-role">Sistema Base</small>
+      </div>
+
+      <p-avatar label="A" shape="circle"></p-avatar>
+    </div>
+  </div>
+</header>

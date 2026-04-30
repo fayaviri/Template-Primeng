@@ -1,0 +1,65 @@
+<div class="theme-panel" (click)="$event.stopPropagation()">
+  <div class="theme-panel__header">
+    <div>
+      <div class="theme-panel__title">Apariencia</div>
+      <small class="theme-panel__subtitle">Personaliza el color principal y la superficie.</small>
+    </div>
+
+    <p-button
+      icon="pi pi-times"
+      [text]="true"
+      [rounded]="true"
+      severity="secondary"
+      (onClick)="close.emit()"
+    ></p-button>
+  </div>
+
+  <div class="theme-panel__section">
+    <div class="theme-panel__label">Primary</div>
+
+    <div class="theme-panel__swatches">
+      <button
+        type="button"
+        *ngFor="let color of themeService.primaryOptions"
+        class="theme-panel__swatch"
+        [class.theme-panel__swatch--active]="themeService.isPrimary(color)"
+        [style.background]="color.value"
+        [attr.aria-label]="color.name"
+        (click)="themeService.setPrimary(color)"
+      ></button>
+    </div>
+  </div>
+
+  <div class="theme-panel__section">
+    <div class="theme-panel__label">Surface</div>
+
+    <div class="theme-panel__surface-list">
+      <button
+        type="button"
+        *ngFor="let surface of themeService.surfaceOptions"
+        class="theme-panel__surface"
+        [class.theme-panel__surface--active]="themeService.isSurface(surface)"
+        (click)="themeService.setSurface(surface)"
+      >
+        <span class="theme-panel__surface-preview" [style.background]="surface.light.surface"></span>
+        <span>{{ surface.name }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="theme-panel__section theme-panel__section--inline">
+    <div>
+      <div class="theme-panel__label">Modo oscuro</div>
+      <small class="theme-panel__hint">Activa una superficie oscura similar al selector de PrimeNG.</small>
+    </div>
+
+    <button
+      type="button"
+      class="theme-panel__toggle"
+      [class.theme-panel__toggle--active]="themeService.darkMode()"
+      (click)="themeService.toggleDarkMode()"
+    >
+      <span class="theme-panel__toggle-thumb"></span>
+    </button>
+  </div>
+</div>

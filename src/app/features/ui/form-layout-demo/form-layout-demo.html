@@ -1,0 +1,114 @@
+<app-page-header
+  title="Form Layout"
+  subtitle="Ejemplo de distribución de formulario con columnas, acciones y tarjetas reutilizables."
+></app-page-header>
+
+<section class="demo-grid">
+  <div class="demo-col-8">
+    <app-card-box title="Formulario principal" subtitle="Estructura ideal para altas o edición de registros" icon="pi-id-card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="firstName">Nombre</label>
+          <input id="firstName" type="text" pInputText [(ngModel)]="form.firstName" />
+        </div>
+
+        <div class="field">
+          <label for="lastName">Apellido</label>
+          <input id="lastName" type="text" pInputText [(ngModel)]="form.lastName" />
+        </div>
+
+        <div class="field">
+          <label for="email">Correo</label>
+          <input id="email" type="email" pInputText [(ngModel)]="form.email" />
+        </div>
+
+        <div class="field">
+          <label for="phone">Celular</label>
+          <input id="phone" type="text" pInputText [(ngModel)]="form.phone" />
+        </div>
+
+        <div class="field">
+          <label for="department">Departamento</label>
+          <p-select id="department" [options]="departments" optionLabel="label" optionValue="value" [(ngModel)]="form.department"></p-select>
+        </div>
+
+        <div class="field">
+          <label>Rol principal</label>
+          <div class="inline-form">
+            <div class="flex align-items-center gap-2">
+              <p-radiobutton name="role" value="leader" [(ngModel)]="form.role"></p-radiobutton>
+              <span>Líder</span>
+            </div>
+            <div class="flex align-items-center gap-2">
+              <p-radiobutton name="role" value="operator" [(ngModel)]="form.role"></p-radiobutton>
+              <span>Operador</span>
+            </div>
+            <div class="flex align-items-center gap-2">
+              <p-radiobutton name="role" value="viewer" [(ngModel)]="form.role"></p-radiobutton>
+              <span>Consulta</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field field--full">
+          <label for="notes">Observaciones</label>
+          <textarea id="notes" rows="5" pTextarea [(ngModel)]="form.notes"></textarea>
+        </div>
+
+        <div class="field field--full">
+          <div class="inline-form">
+            <div class="flex align-items-center gap-2">
+              <p-checkbox binary="true" [(ngModel)]="form.active"></p-checkbox>
+              <span>Registro activo</span>
+            </div>
+            <div class="flex align-items-center gap-2">
+              <p-checkbox binary="true" [(ngModel)]="form.newsletter"></p-checkbox>
+              <span>Recibir avisos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <p-button label="Cancelar" severity="secondary" [outlined]="true"></p-button>
+        <p-button label="Guardar cambios" icon="pi pi-save"></p-button>
+      </div>
+    </app-card-box>
+  </div>
+
+  <div class="demo-col-4 stack">
+    <app-card-box title="Resumen" subtitle="Bloque lateral para información adicional" icon="pi-info-circle">
+      <div class="stack">
+        <div>
+          <strong>Objetivo:</strong>
+          <p class="m-0 mt-2 text-color-secondary">Usar una estructura clara para formularios grandes y módulos de mantenimiento.</p>
+        </div>
+        <div>
+          <strong>Buenas prácticas:</strong>
+          <ul class="m-0 pl-3 text-color-secondary">
+            <li>Campos en dos columnas.</li>
+            <li>Acciones al pie del formulario.</li>
+            <li>Tarjetas secundarias para ayuda o auditoría.</li>
+          </ul>
+        </div>
+      </div>
+    </app-card-box>
+
+    <app-card-box title="Estado del formulario" subtitle="Indicadores visuales" icon="pi-check-circle">
+      <div class="stat-boxes">
+        <div class="stat-box">
+          <span class="stat-box__label">Campos</span>
+          <span class="stat-box__value">8</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-box__label">Validados</span>
+          <span class="stat-box__value">7</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-box__label">Pendientes</span>
+          <span class="stat-box__value">1</span>
+        </div>
+      </div>
+    </app-card-box>
+  </div>
+</section>
